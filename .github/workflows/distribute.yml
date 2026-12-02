@@ -41,12 +41,19 @@ jobs:
         run: |
           find dist/ -maxdepth 2  -type f
 
+        # Clients check the downloaded zip against this before they replace their config tree
+      - name: Checksum
+        run: |
+          sha256sum stable.zip > stable.zip.sha256
+          cat stable.zip.sha256
+
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
         with:
           name: acars-package
           path: |
             stable.zip
+            stable.zip.sha256
             artifacts/aircraft.json
             artifacts/settings.json
           overwrite: true
@@ -119,6 +126,13 @@ jobs:
           aws s3 cp stable.zip "s3://acars/scripts/v8/${ZIP_NAME}" \
             --endpoint-url https://ny-s3.storage.bunnycdn.com
 
+          # The checksum names the published zip and goes up after it. A client that reads the
+          # new zip with the old checksum keeps its current config until the next start.
+          echo "$(cut -d' ' -f1 stable.zip.sha256)  ${ZIP_NAME}" > checksum.sha256
+          aws s3 cp checksum.sha256 "s3://acars/scripts/v8/${ZIP_NAME}.sha256" \
+            --content-type text/plain \
+            --endpoint-url https://ny-s3.storage.bunnycdn.com
+
           # Aircraft configs publish on their own rather than inside the zip: the
           # client fetches them from acars.aircraft_config_url. Versioned so a URL
           # can be pinned to an exact build, plus an alias to point at without
@@ -171,6 +185,7 @@ jobs:
         with:
           files: |
             stable.zip
+            stable.zip.sha256
             artifacts/aircraft.json
             artifacts/settings.json
         env:

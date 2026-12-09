@@ -383,7 +383,6 @@ maps a worn or failed part to one of the add-on's own failure ids.
 "wearFailures": {
   "kind": "fenix-efb",
   "enabled": true,
-  "endpoint": "http://localhost:8083/fenix",
   "minWear": 0.9,
   "rules": [
     { "part": "engine", "instance": 1, "failure": "F_ENGINE_1" },
@@ -395,7 +394,6 @@ maps a worn or failed part to one of the add-on's own failure ids.
 
 - `kind`: which client adapter applies the rules. Only `fenix-efb` exists.
 - `enabled`: `false` switches the adapter off without deleting the rules.
-- `endpoint`: the add-on's API base address. Omit it to use the adapter's default.
 - `minWear`: the default threshold, 0 to 1. A part fires its rule at or above
   this wear, or when it is failed. 0.9 is the MSFS failed floor.
 - `rules`: `part` is the sim-neutral wear part name (`engine`, `alternator`,

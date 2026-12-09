@@ -162,5 +162,26 @@
       { "if": { "all": [{ "kind": "lvar", "address": "S_MIP_PARKING_BRAKE", "valueType": "int", "operator": "equal", "value": 1 }] }, "action": { "value": true } },
       { "action": { "value": false } }
     ]
+  },
+  "wearFailures": {
+    "kind": "fenix-efb",
+    "enabled": true,
+    "endpoint": "http://localhost:8083/fenix",
+    "minWear": 0.9,
+    "rules": [
+      { "part": "engine", "instance": 1, "failure": "F_ENGINE_1" },
+      { "part": "engine", "instance": 2, "failure": "F_ENGINE_2" },
+      { "part": "alternator", "instance": 1, "failure": "F_ELEC_DRIVE_FAILURE_L" },
+      { "part": "alternator", "instance": 2, "failure": "F_ELEC_DRIVE_FAILURE_R" },
+      { "part": "alternator", "instance": 3, "failure": "F_ELEC_APU_GEN" },
+      { "part": "hydraulic-pump", "instance": 1, "failure": "F_HYD_PUMP_ENG_1" },
+      { "part": "hydraulic-pump", "instance": 2, "failure": "F_HYD_PUMP_ENG_2" },
+      { "part": "brake", "instance": 1, "failure": "F_BRAKE_WHEEL_1" },
+      { "part": "brake", "instance": 2, "failure": "F_BRAKE_WHEEL_3" },
+      { "part": "tire-pressure", "instance": 2, "failure": "F_GEAR_TYRE_PSI_MAIN_1" },
+      { "part": "tire-pressure", "instance": 3, "failure": "F_GEAR_TYRE_PSI_MAIN_2" },
+      { "part": "flap-left", "failure": "F_HYD_WTB_FLAP" },
+      { "part": "flap-right", "failure": "F_HYD_WTB_FLAP" }
+    ]
   }
 }

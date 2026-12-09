@@ -412,6 +412,45 @@ rejects a rule with an error when its id ends in `_DAMAGE` or is a
 a flight reload. The client also writes only when no engine is running or
 turning at flight start; otherwise it writes nothing for that flight.
 
+### `wearModel`
+
+Optional. Settings for the client's impact wear model, which wears parts from
+hard ground contacts on X-Plane 12 (X-Plane has no wear of its own). The client
+reads it on X-Plane 12 only; on other sims the section does nothing. Every value
+is optional: a missing or invalid one keeps the default shown here.
+
+```json
+"wearModel": {
+  "enabled": true,
+  "thresholdsFpm": { "main": 1500, "nose": 720, "tail": 100, "pod": 100 },
+  "step": { "min": 0.05, "slope": 0.06, "max": 0.11 },
+  "multipliers": { "landing-gear": 1.0, "tire": 1.0, "brake": 1.0, "elevator": 1.4, "engine": 0.9, "flap": 0.9, "general": 1.0 },
+  "failLevels": { "landing-gear": 0.34, "tire": 0.34, "brake": 0.34, "engine": 0.34, "elevator": 0, "flap": 0 },
+  "weakLevel": 0.66,
+  "armsM": { "tail": -18.0, "pod": 3.0 },
+  "engineSides": ["L", "R"]
+}
+```
+
+- `enabled`: `false` turns the model off for the aircraft.
+- `thresholdsFpm`: the vertical speed at a contact point, in feet per minute,
+  above which the contact wears parts. `main` and `nose` are the gear, `tail` a
+  tail strike, `pod` an engine or belly scrape.
+- `step`: wear per hard contact is `min + slope × (speed − threshold) / threshold`,
+  capped at `max`, then times the part's multiplier.
+- `multipliers`: per part (`landing-gear`, `tire`, `brake`, `elevator`, `engine`,
+  `flap`, `general`). A part not listed keeps its default.
+- `failLevels`: the health, 0 to 1, at or below which a part fails. 0 means the
+  part fails only when fully worn.
+- `weakLevel`: below this health a part that has not failed shows as weak to the
+  pilot.
+- `armsM`: distance in metres from the main gear to the tail and the engine pods,
+  positive forward.
+- `engineSides`: the side of each engine in engine order, `L` or `R`.
+
+The model never writes to the sim. The highest-priority matched config with this
+section wins it whole.
+
 ### `disabled`
 
 This switches a feature off completely, which is worth doing when an aircraft

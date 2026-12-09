@@ -185,5 +185,15 @@
       { "part": "flap-left", "failure": "F_HYD_WTB_FLAP" },
       { "part": "flap-right", "failure": "F_HYD_WTB_FLAP" }
     ]
+  },
+  "wearModel": {
+    "enabled": true,
+    "thresholdsFpm": { "main": 1500, "nose": 720, "tail": 100, "pod": 100 },
+    "step": { "min": 0.05, "slope": 0.06, "max": 0.11 },
+    "multipliers": { "landing-gear": 1.0, "tire": 1.0, "brake": 1.0, "elevator": 1.4, "engine": 0.9, "flap": 0.9, "general": 1.0 },
+    "failLevels": { "landing-gear": 0.34, "tire": 0.34, "brake": 0.34, "engine": 0.34, "elevator": 0, "flap": 0 },
+    "weakLevel": 0.66,
+    "armsM": { "tail": -18.0, "pod": 3.0 },
+    "engineSides": ["L", "R"]
   }
 }

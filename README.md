@@ -408,6 +408,12 @@ name. It never touches a failure that no rule names. A rule with a missing part
 or id, or a threshold outside 0 to 1, is skipped; a section without a `kind` is
 ignored. The highest-priority matched config with this section wins.
 
+Never use an id whose clear does not bring the aircraft back. The client
+rejects a rule with an error when its id ends in `_DAMAGE` or is a
+`TOGGLE_ENGINE<n>_FAILURE` event: in live tests both left the engine off until
+a flight reload. The client also writes only when no engine is running or
+turning at flight start; otherwise it writes nothing for that flight.
+
 ### `disabled`
 
 This switches a feature off completely, which is worth doing when an aircraft

@@ -399,7 +399,7 @@ maps a worn or failed part to one of the add-on's own failure ids.
 - `minWear`: the default threshold, 0 to 1. A part fires its rule at or above
   this wear, or when it is failed. 0.9 is the MSFS failed floor.
 - `rules`: `part` is the sim-neutral wear part name (`engine`, `alternator`,
-  `hydraulic-pump`, `brake`, `tire-pressure`, `flap-left`, ...). `instance` is
+  `hydraulic-pump`, `brake`, `tire-pressure`, `landing-gear`, `flap-left`, ...). `instance` is
   1-based; leave it out to match any instance. `minWear` overrides the section
   threshold. `failure` is the add-on's own id.
 

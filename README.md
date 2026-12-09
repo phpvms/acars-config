@@ -383,7 +383,6 @@ maps a worn or failed part to one of the add-on's own failure ids.
 "wearFailures": {
   "kind": "fenix-efb",
   "enabled": true,
-  "endpoint": "http://localhost:8083/fenix",
   "minWear": 0.9,
   "rules": [
     { "part": "engine", "instance": 1, "failure": "F_ENGINE_1" },
@@ -395,11 +394,10 @@ maps a worn or failed part to one of the add-on's own failure ids.
 
 - `kind`: which client adapter applies the rules. Only `fenix-efb` exists.
 - `enabled`: `false` switches the adapter off without deleting the rules.
-- `endpoint`: the add-on's API base address. Omit it to use the adapter's default.
 - `minWear`: the default threshold, 0 to 1. A part fires its rule at or above
   this wear, or when it is failed. 0.9 is the MSFS failed floor.
 - `rules`: `part` is the sim-neutral wear part name (`engine`, `alternator`,
-  `hydraulic-pump`, `brake`, `tire-pressure`, `flap-left`, ...). `instance` is
+  `hydraulic-pump`, `brake`, `tire-pressure`, `landing-gear`, `flap-left`, ...). `instance` is
   1-based; leave it out to match any instance. `minWear` overrides the section
   threshold. `failure` is the add-on's own id.
 
@@ -407,6 +405,12 @@ The client sets the ids whose rules fire and clears the other ids the rules
 name. It never touches a failure that no rule names. A rule with a missing part
 or id, or a threshold outside 0 to 1, is skipped; a section without a `kind` is
 ignored. The highest-priority matched config with this section wins.
+
+Never use an id whose clear does not bring the aircraft back. The client
+rejects a rule with an error when its id ends in `_DAMAGE` or is a
+`TOGGLE_ENGINE<n>_FAILURE` event: in live tests both left the engine off until
+a flight reload. The client also writes only when no engine is running or
+turning at flight start; otherwise it writes nothing for that flight.
 
 ### `disabled`
 

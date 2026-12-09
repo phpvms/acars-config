@@ -166,7 +166,6 @@
   "wearFailures": {
     "kind": "fenix-efb",
     "enabled": true,
-    "endpoint": "http://localhost:8083/fenix",
     "minWear": 0.9,
     "rules": [
       { "part": "engine", "instance": 1, "failure": "F_ENGINE_1" },
@@ -180,6 +179,9 @@
       { "part": "brake", "instance": 2, "failure": "F_BRAKE_WHEEL_3" },
       { "part": "tire-pressure", "instance": 2, "failure": "F_GEAR_TYRE_PSI_MAIN_1" },
       { "part": "tire-pressure", "instance": 3, "failure": "F_GEAR_TYRE_PSI_MAIN_2" },
+      { "part": "landing-gear", "instance": 1, "failure": "F_GEAR_LOCK_NOSE" },
+      { "part": "landing-gear", "instance": 2, "failure": "F_GEAR_LOCK_LEFT" },
+      { "part": "landing-gear", "instance": 3, "failure": "F_GEAR_LOCK_RIGHT" },
       { "part": "flap-left", "failure": "F_HYD_WTB_FLAP" },
       { "part": "flap-right", "failure": "F_HYD_WTB_FLAP" }
     ]

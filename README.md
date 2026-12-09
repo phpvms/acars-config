@@ -373,6 +373,41 @@ a config doesn't define it, the client falls back to `_default_flaps.json`,
 which matches the aircraft's ICAO against a pattern and covers whole families
 at once.
 
+### `wearFailures`
+
+Optional. For an add-on that ignores sim wear and has its own failure system,
+this carries the aircraft's wear into the add-on at flight start: each rule
+maps a worn or failed part to one of the add-on's own failure ids.
+
+```json
+"wearFailures": {
+  "kind": "fenix-efb",
+  "enabled": true,
+  "endpoint": "http://localhost:8083/fenix",
+  "minWear": 0.9,
+  "rules": [
+    { "part": "engine", "instance": 1, "failure": "F_ENGINE_1" },
+    { "part": "hydraulic-pump", "instance": 2, "minWear": 0.8, "failure": "F_HYD_PUMP_ENG_2" },
+    { "part": "flap-left", "failure": "F_HYD_WTB_FLAP" }
+  ]
+}
+```
+
+- `kind`: which client adapter applies the rules. Only `fenix-efb` exists.
+- `enabled`: `false` switches the adapter off without deleting the rules.
+- `endpoint`: the add-on's API base address. Omit it to use the adapter's default.
+- `minWear`: the default threshold, 0 to 1. A part fires its rule at or above
+  this wear, or when it is failed. 0.9 is the MSFS failed floor.
+- `rules`: `part` is the sim-neutral wear part name (`engine`, `alternator`,
+  `hydraulic-pump`, `brake`, `tire-pressure`, `flap-left`, ...). `instance` is
+  1-based; leave it out to match any instance. `minWear` overrides the section
+  threshold. `failure` is the add-on's own id.
+
+The client sets the ids whose rules fire and clears the other ids the rules
+name. It never touches a failure that no rule names. A rule with a missing part
+or id, or a threshold outside 0 to 1, is skipped; a section without a `kind` is
+ignored. The highest-priority matched config with this section wins.
+
 ### `disabled`
 
 This switches a feature off completely, which is worth doing when an aircraft

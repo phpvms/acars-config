@@ -26,6 +26,9 @@ jobs:
           npm install
           npm run build
 
+      - name: test
+        run: npm test
+
         # Create a zip from what's in this repo
       - name: Archive Release
         uses: thedoctor0/zip-release@0.7.5

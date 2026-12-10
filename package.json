@@ -15,6 +15,7 @@
     "format": "prettier --ignore-path .gitignore --write \"src/**/*.+(js|ts)\"",
     "lint": "eslint --fix",
     "local": "gulp dev",
+    "test": "node --import ./tests/ts-hooks.mjs --test \"tests/**/*.test.mjs\"",
     "testing": "gulp testing",
     "tsbuild": "tsc --build"
   },

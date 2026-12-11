@@ -1,5 +1,6 @@
 import dotconfig from '@dotenvx/dotenvx'
 import Ajv from 'ajv'
+import { checkStaticFeatures } from './aircraft-static-features.mjs'
 import { parse as parseJsonc, printParseErrorCode } from 'jsonc-parser'
 import { deleteSync as del } from 'del'
 import fs from 'fs'
@@ -175,6 +176,15 @@ function buildAircraftConfigsTask(done) {
       // Naming the file matters: a bare SyntaxError across 36 documents says nothing about
       // which one is broken.
       done(new Error(`${dir}/${file}: ${err.message}`))
+
+      return
+    }
+
+    // Static features (WearHealthFloor, WearRawSource, WearRestoreKey) are read once at aircraft
+    // identity, so they must be constants of the right type. The client would only skip a bad one.
+    const staticErrors = checkStaticFeatures(bundle[key])
+    if (staticErrors.length > 0) {
+      done(new Error(`${dir}/${file}: ${staticErrors.join('; ')}`))
 
       return
     }

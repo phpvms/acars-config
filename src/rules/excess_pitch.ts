@@ -22,7 +22,9 @@ export default class ExcessPitch implements Rule {
     max_count: 3,
     points: -1,
     delay_time: 5000,
-    parameter: 4,
+    // Nose up and nose down limits. An airline's own value replaces both.
+    parameter: 20,
+    parameter_down: 10,
   }
 
   violated(pirep: Pirep, data: Telemetry, previousData?: Telemetry): RuleValue {
@@ -30,9 +32,17 @@ export default class ExcessPitch implements Rule {
       return
     }
 
-    return (
-      data.pitch < -1 * this.meta.parameter! ||
-      data.pitch > this.meta.parameter!
+    return Acars.ViolatedAfterDelay(
+      this.meta.id,
+      this.meta.delay_time,
+      (): RuleValue => {
+        // The client sets has_parameter when the airline has its own value
+        const down = this.meta.has_parameter
+          ? this.meta.parameter!
+          : this.meta.parameter_down
+
+        return data.pitch < -1 * down || data.pitch > this.meta.parameter!
+      },
     )
   }
 }

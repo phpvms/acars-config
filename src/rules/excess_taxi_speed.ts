@@ -19,7 +19,7 @@ export default class ExcessTaxiSpeed implements Rule {
     max_count: 3,
     points: -1,
     delay_time: 5000,
-    parameter: 4,
+    parameter: 30,
   }
 
   violated(pirep: Pirep, data: Telemetry, previousData?: Telemetry): RuleValue {

@@ -13,6 +13,13 @@
     ]
   ],
   "features": {
+    "LandingLights": [
+      {
+        "if": { "all": [{ "kind": "dataref", "address": "laminar/B738/switch/land_lights_left_pos", "valueType": "int", "operator": "equal", "value": 1 }, { "kind": "dataref", "address": "laminar/B738/switch/land_lights_right_pos", "valueType": "int", "operator": "equal", "value": 1 }] },
+        "action": { "value": true }
+      },
+      { "action": { "value": false } }
+    ],
     "LogoLights": [
       {
         "if": { "all": [{ "kind": "dataref", "address": "laminar/B738/toggle_switch/logo_light", "valueType": "int", "operator": "equal", "value": 1 }] },

@@ -285,6 +285,32 @@ A name outside that set gets rejected when the config is imported. An older
 client that doesn't recognize a newer name skips that one feature and logs a
 warning instead of throwing out the whole document.
 
+#### Static features
+
+Three more names are static: a fixed value for the aircraft, not a sim state.
+The client reads them once, when it identifies the aircraft, before any
+simulator variable is read. So they take a constant, and a branch with an `if`
+never matches:
+
+```json
+"WearRestoreKey":  [ { "action": { "value": "fenix-a320" } } ],
+"WearRawSource":   [ { "action": { "value": "msfs-simvar" } } ],
+"WearHealthFloor": [ { "action": { "value": 0.25 } } ]
+```
+
+- `WearRestoreKey` - the key the airframe wear record is filed under, when two
+  add-ons share a package folder. Text, 1-128 characters, no spaces. Leave it
+  out and the client derives one from the package folder or `.acf` path.
+- `WearRawSource` - forces where the wear state is read from: `msfs-flt`,
+  `msfs-simvar` or `xplane-dataref`. Use `msfs-simvar` for an add-on whose
+  flight save misbehaves. Leave it out for the default (`msfs-flt` on MSFS 2024).
+- `WearHealthFloor` - the lowest health the sim keeps for a worn part on this
+  aircraft, a number strictly between 0 and 1. Leave it out for the sim's own
+  floor (0.1 on MSFS 2024).
+
+The build checks these values (`aircraft-static-features.mjs`) and fails with
+the file name when one is wrong; `npm test` runs the same check on every config.
+
 #### Naming a simulator variable
 
 Conditions, and some actions, point at a variable using three fields:

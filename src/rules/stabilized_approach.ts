@@ -15,7 +15,7 @@ export default class StabilizedApproach implements Rule {
     repeatable: true,
     cooldown: 60,
     max_count: 3,
-    points: -1,
+    points: -5,
     delay_time: 5000,
     parameter: 1,
   }

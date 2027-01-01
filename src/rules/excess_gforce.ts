@@ -20,7 +20,7 @@ export default class ExcessGForce implements Rule {
     repeatable: false,
     cooldown: 60,
     max_count: 3,
-    points: -1,
+    points: -10,
     delay_time: 5000,
     parameter: 4,
   }

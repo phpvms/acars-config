@@ -17,7 +17,7 @@ export default class ExcessTaxiSpeed implements Rule {
     repeatable: false,
     cooldown: 60,
     max_count: 3,
-    points: -1,
+    points: -5,
     delay_time: 5000,
     parameter: 30,
   }

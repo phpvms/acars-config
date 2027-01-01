@@ -20,7 +20,7 @@ export default class ExcessPitch implements Rule {
     repeatable: false,
     cooldown: 60,
     max_count: 3,
-    points: -1,
+    points: -5,
     delay_time: 5000,
     // Nose up and nose down limits. An airline's own value replaces both.
     parameter: 20,
